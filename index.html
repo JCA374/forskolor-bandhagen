@@ -149,11 +149,28 @@ a{color:var(--accent)}
 .cbar .ce{background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 6px)}
 .ctxt{font-size:12.5px;color:var(--muted);margin-top:3px}
 .ctxt .tn{color:var(--good)}.ctxt .tm{color:var(--weak)}.ctot{white-space:nowrap}
+
+.nj{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+.nj th,.nj td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.nj .l{text-align:left;white-space:normal;min-width:160px}
+.nj th{font-size:12px;color:var(--muted);font-weight:650;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}
+.nj th:hover{color:var(--ink)}
+.nj th.sorted{color:var(--accent)}
+.nj th[data-dir]:not([data-dir=""])::after{content:" " attr(data-dir)}
+.nj td.g{color:var(--good);font-weight:600}.nj td.r{color:var(--weak);font-weight:600}
+.nj tr.mine td{background:var(--accent-soft)}
+.nj tr.mine a{color:var(--ink);font-weight:650}
+.nj-ctrl{margin:6px 0 10px}
+@media (max-width:600px){
+  .nj{font-size:12.5px}.nj th,.nj td{padding:6px 5px}
+  .nj .l{min-width:120px;position:sticky;left:0;background:var(--card);z-index:1}
+  .nj tr.mine td.l{background:var(--accent-soft)}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav class="tabs" role="tablist"><a href="#oversikt" role="tab" data-tab="oversikt">Översikt</a><a href="#jamfor" role="tab" data-tab="jamfor">Jämför</a><a href="#skogen" role="tab" data-tab="skogen">Skogen</a><a href="#bandangen" role="tab" data-tab="bandangen">Bandängen</a><a href="#lillstrumpa" role="tab" data-tab="lillstrumpa">Lillstrumpa</a><a href="#onskeringen" role="tab" data-tab="onskeringen">Önskeringen</a><a href="#fyrtiofyra" role="tab" data-tab="fyrtiofyra">44:an</a></nav>
+<nav class="tabs" role="tablist"><a href="#oversikt" role="tab" data-tab="oversikt">Översikt</a><a href="#jamfor" role="tab" data-tab="jamfor">Jämför</a><a href="#nojdhet" role="tab" data-tab="nojdhet">Nöjdhet</a><a href="#skogen" role="tab" data-tab="skogen">Skogen</a><a href="#bandangen" role="tab" data-tab="bandangen">Bandängen</a><a href="#lillstrumpa" role="tab" data-tab="lillstrumpa">Lillstrumpa</a><a href="#onskeringen" role="tab" data-tab="onskeringen">Önskeringen</a><a href="#fyrtiofyra" role="tab" data-tab="fyrtiofyra">44:an</a></nav>
 <section class="panel" id="p-oversikt">
   <h1>Förskolor nära oss i Bandhagen</h1>
   <p class="lede">51 förskolor inom 2 km från vårt hem i Bandhagen, rankade efter vad föräldrarna själva svarade i Stockholms stads förskoleenkät 2026. Klicka på en förskola i listan eller på kartan för detaljer.</p>
@@ -309,6 +326,25 @@ a{color:var(--accent)}
   <h2>Största avvikelser mot snittet</h2>
   <div class="sums"><div class='sumcard'><a href='#skogen'><b>Skogen</b></a><span>🚶 1 min · plats 25</span><p class='bst'>Bäst på: dagliga fysiska aktiviteter (+13), nöjd med förskolan (+6)</p><p class='svg'>Svagast på: ledningen är tillgänglig (-14), info om maten (-7)</p></div><div class='sumcard'><a href='#bandangen'><b>Bandängen</b></a><span>🚶 9 min · plats 2</span><p class='bst'>Bäst på: info om maten (+21), ledningen är tillgänglig (+20)</p><p class='svg'>Svagast på: inget under snittet</p></div><div class='sumcard'><a href='#lillstrumpa'><b>Lillstrumpa</b></a><span>🚶 9 min · plats 16</span><p class='bst'>Bäst på: info om maten (+18), ledningen är tillgänglig (+15)</p><p class='svg'>Svagast på: personalen visar omsorg (-8), får det stöd som behövs (-2)</p></div><div class='sumcard'><a href='#onskeringen'><b>Önskeringen</b></a><span>🚶 15 min · plats 27</span><p class='bst'>Bäst på: info om barnets utveckling (+6)</p><p class='svg'>Svagast på: dagliga fysiska aktiviteter (-11), info om maten (-9)</p></div><div class='sumcard'><a href='#fyrtiofyra'><b>44:an</b></a><span>🚶 21 min · plats 12</span><p class='bst'>Bäst på: info om barnets utveckling (+12), får det stöd som behövs (+10)</p><p class='svg'>Svagast på: info om maten (-4)</p></div></div>
 </section>
+<section class="panel" id="p-nojdhet" hidden>
+  <h1>Nöjdhet, alla 51 förskolor</h1>
+  <p class="lede">Hur många föräldrar som är nöjda, varken eller, missnöjda eller inte svarade på frågan ”Jag är nöjd med mitt barns förskola” (2026). Klicka på en kolumnrubrik för att sortera.</p>
+  <div class="nj-ctrl">
+    <label class="toggle"><input type="checkbox" id="nj-mine"> <span>Visa bara våra fem</span></label>
+  </div>
+  <div class="tblwrap"><table class="nj" id="nj"><thead><tr>
+    <th data-k="name" class="l">Förskola</th>
+    <th data-k="walkmin">Gång</th>
+    <th data-k="pct" class="sorted">Andel nöjda</th>
+    <th data-k="n_nojd">Nöjda</th>
+    <th data-k="n_neutral">Varken eller</th>
+    <th data-k="n_missnojd">Miss&shy;nöjda</th>
+    <th data-k="ejsvar">Svarade inte</th>
+    <th data-k="pctall">Nöjda av alla</th>
+    <th data-k="rank">Plats</th>
+  </tr></thead><tbody></tbody></table></div>
+  <p class="small"><b>Andel nöjda</b> = nöjda (betyg 4–5) av dem som svarade. <b>Nöjda av alla</b> = nöjda av alla tillfrågade barn, där de som inte svarade räknas som okända. Ett svar per barn. Antalen är räknade från rapporternas procentsatser och kan avvika med ±1. Vid lika andel sorteras förskolan med flest svar först. Färgade rader = våra fem förskolor, och namnet länkar till deras flik.</p>
+</section>
 </div>
 
 <script>
@@ -425,6 +461,28 @@ function applyNoise(on){
   document.getElementById('noise-help').hidden=!on;
 }
 document.getElementById('noise').addEventListener('change',e=>applyNoise(e.target.checked));
+
+const MINE={'Skogens förskola':'skogen','Vi som växer, Förskolan Bandängen':'bandangen','Förskolan Lillstrumpa':'lillstrumpa','Förskolan Önskeringen':'onskeringen','Förskolan 44:an':'fyrtiofyra'};
+let njKey='pct', njDir=-1;
+function njRender(){
+  const mine=document.getElementById('nj-mine').checked;
+  const rows=DATA.map(d=>({d,pct:d.kf,pctall:Math.round(100*d.n_nojd/d.inv),name:d.name,walkmin:d.walkmin,n_nojd:d.n_nojd,n_neutral:d.n_neutral,n_missnojd:d.n_missnojd,ejsvar:d.ejsvar,rank:d.rank}))
+    .filter(r=>!mine||MINE[r.name]);
+  rows.sort((a,b)=>{const x=a[njKey],y=b[njKey]; const c=typeof x==='string'?x.localeCompare(y,'sv'):(x-y); return c*njDir || (b.d.svar-a.d.svar);});
+  document.querySelector('#nj tbody').innerHTML=rows.map(r=>{
+    const tab=MINE[r.name];
+    const nm=tab?`<a href="#${tab}">${esc(r.name)}</a>`:esc(r.name);
+    return `<tr class="${tab?'mine':''}"><td class="l">${nm}</td><td>${r.walkmin} min</td><td><b>${r.pct} %</b></td><td class="g">${r.n_nojd}</td><td>${r.n_neutral}</td><td class="${r.n_missnojd?'r':''}">${r.n_missnojd}</td><td>${r.ejsvar}</td><td>${r.pctall} %</td><td>${r.rank}</td></tr>`;
+  }).join('');
+  document.querySelectorAll('#nj th').forEach(th=>{th.classList.toggle('sorted',th.dataset.k===njKey); th.dataset.dir = th.dataset.k===njKey ? (njDir<0?'↓':'↑') : '';});
+}
+document.querySelectorAll('#nj th').forEach(th=>th.addEventListener('click',()=>{
+  const k=th.dataset.k;
+  if(k===njKey) njDir=-njDir; else {njKey=k; njDir=(k==='name'||k==='walkmin'||k==='rank'||k==='n_missnojd'||k==='ejsvar'||k==='n_neutral')?1:-1;}
+  njRender();
+}));
+document.getElementById('nj-mine').addEventListener('change',njRender);
+njRender();
 function showTab(id){
   if(!document.getElementById('p-'+id)) id='oversikt';
   document.querySelectorAll('.panel').forEach(p=>p.hidden = p.id!=='p-'+id);
