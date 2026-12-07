@@ -1,5 +1,6 @@
-# Bara den anonymiserade sidan publiceras
+# Bara den anonymiserade sidan och den publika guiden publiceras
 *
 !index.html
 !.gitignore
 !README.md
+!CLAUDE.md
