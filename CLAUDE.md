@@ -27,7 +27,7 @@ The tabs are hash-routed: `showTab(id)` shows the `<section class="panel" id="p-
 
 **`DATA`** is one inlined `const DATA = [...]` array with one object per preschool. The main fields:
 - identity and place: `name`, `addr`, `lat`, `lon`, `org` (Kommunal / Fristående / Föräldrakooperativ), `url` (the city's page), `web`
-- distance from the default home: `dist` (straight line, metres), `walk` (metres) and `walkmin` (minutes)
+- distance from the default home: `dist` (straight line, metres), `walk` (metres), `walkmin` (minutes) and `bikemin` (cycling minutes, OSRM `routed-bike`)
 - facts: `platser`, `grupp`, `ped`, `leg`
 - survey 2026, as % agreeing (4–5):
   - `kf` (satisfied), `kf25` (satisfied 2025)
@@ -45,7 +45,7 @@ The tabs are hash-routed: `showTab(id)` shows the `<section class="panel" id="p-
 **Default home and per-user home:**
 - `DEFAULT_HOME` and `DEFAULT_LABEL` set the starting point. In the public file it is a deliberately approximate point labelled "Hemma".
 - `DEFAULT_ORIGIN` is the `origin=` part of the Google Maps links. It is empty in the public file, so links start from the viewer's own location.
-- Visitors can set their own home in the "Utgångspunkt" box. It is stored in `localStorage` (`forskola-home-v1`). `applyHome()` refetches walking distances for all 51 from the OSRM foot router, `routing.openstreetmap.de/routed-foot/table/v1/driving/...`, which allows CORS. It then updates every element that has `data-wk="<exact DATA name>"`, with `data-fmt` set to `kpi` or `min`.
+- Visitors can set their own home in the "Utgångspunkt" box. It is stored in `localStorage` (`forskola-home-v1`). `applyHome()` refetches walking distances and cycling times for all 51 from the OSRM foot and bike routers, `routing.openstreetmap.de/routed-foot/table/v1/driving/...` and `routed-bike/...`, which allow CORS. It then updates every element that has `data-wk="<exact DATA name>"`, with `data-fmt` set to `kpi` or `min`.
 - **Do not publish anyone's real home address or exact coordinates.**
 
 ## Changing the five selected preschools (the common task)
@@ -93,7 +93,7 @@ There are no scripts in the repo. The sources are:
 - **Facts for each preschool:** the labels "Antal platser", "Antal platser per barngrupp", "Antal pedagoger per barngrupp" and "Andel legitimerade förskollärare" on `https://forskola.stockholm/hitta-forskola/forskola/<furl>/`.
 - **Survey PDFs:** `https://ssan.stockholm.se/anonym/webdokument/Delade%20dokument/F%C3%B6rskolor/<år>/<Stadsdel>/<Namn> - Vårdnadshavare Förskola.pdf`. List a folder through the SharePoint page `.../Delade%20dokument/Forms/AllItems.aspx?RootFolder=/anonym/webdokument/Delade dokument/Förskolor/<år>/<Stadsdel>`.
 - **Name matching:** the API names differ from the PDF file names (some end in a 6-digit unit code). Match them by hand.
-- **Walking distances:** one OSRM `table` call with the home as `sources=0`.
+- **Walking distances and cycling times:** one OSRM `table` call each (`routed-foot`, `routed-bike`) with the home as `sources=0`.
 - After a refresh:
   - recompute `score`, `rank` and the counts
   - then update the static tabs, the Jämför table (including the `data-sig` intervals) and the method text
