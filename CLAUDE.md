@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A hobby project: one self-contained Swedish web page, `index.html`, that compares the 51 preschools (förskolor) within 2 km of a home in Bandhagen, Stockholm. It is AI-assisted and **not an official source**: the page says so in a disclaimer under the tabs, and that disclaimer must stay.
+A hobby project: one self-contained Swedish web page, `index.html`, that compares the 51 preschools (förskolor) within 2 km of a home in Bandhagen, Stockholm. It is AI-assisted and **not an official source**: a one-line `.shortdisc` under the tabs (on every tab) and the full `.disclaimer` in the Om tab say so. Both must stay.
 
 Live at https://jca374.github.io/forskolor-bandhagen/ (GitHub Pages, branch `main`, root).
 
@@ -20,10 +20,11 @@ The tabs are hash-routed: `showTab(id)` shows the `<section class="panel" id="p-
 
 | Tab | id | Built from |
 |---|---|---|
-| Översikt (ranking, map, list, "Utgångspunkt" box) | `oversikt` | `DATA`, rendered by JS |
+| Översikt (map with "Välj på kartan" bar, filters, ranking list) | `oversikt` | `DATA`, rendered by JS |
 | Jämför (the five side by side) | `jamfor` | **static HTML** |
 | Nöjdhet (sortable table of all 51) | `nojdhet` | `DATA`, rendered by `njRender()` |
 | Five preschool tabs | `skogen`, `bandangen`, `lillstrumpa`, `onskeringen`, `fyrtiofyra` | **static HTML** |
+| Om & inställningar (full disclaimer, "Utgångspunkt" box, ranking method, sources) | `om` | static HTML |
 
 **`DATA`** is one inlined `const DATA = [...]` array with one object per preschool. The main fields:
 - identity and place: `name`, `addr`, `lat`, `lon`, `org` (Kommunal / Fristående / Föräldrakooperativ), `url` (the city's page), `web`
@@ -38,14 +39,14 @@ The tabs are hash-routed: `showTab(id)` shows the `<section class="panel" id="p-
 - ranking: `score`, `rank`
 - survey PDF link: `report` (PDF base name) and `district` (`EAV` / `Farsta` / `HA`)
 
-**Ranking formula** (keep the on-page "Så har rankingen räknats" text in sync):
+**Ranking formula** (keep the "Så har rankingen räknats" text in the Om tab in sync):
 - `base = 0.4·kf + 0.2·helt + 0.2·trygg + 0.2·mean(utv, normer, samverkan, kost)`
 - `score = (svar·base + 10·D) / (svar + 10)`, where D ≈ 83.9 is the mean `base` over all preschools in Enskede-Årsta-Vantör. This pulls preschools with few answers towards the average.
 
 **Default home and per-user home:**
 - `DEFAULT_HOME` and `DEFAULT_LABEL` set the starting point. In the public file it is a deliberately approximate point labelled "Hemma".
 - `DEFAULT_ORIGIN` is the `origin=` part of the Google Maps links. It is empty in the public file, so links start from the viewer's own location.
-- Visitors can set their own home in the "Utgångspunkt" box. It is stored in `localStorage` (`forskola-home-v1`). `applyHome()` refetches walking distances and cycling times for all 51 from the OSRM foot and bike routers, `routing.openstreetmap.de/routed-foot/table/v1/driving/...` and `routed-bike/...`, which allow CORS. It then updates every element that has `data-wk="<exact DATA name>"`, with `data-fmt` set to `kpi` or `min`.
+- Visitors can set their own home in the "Utgångspunkt" box (Om tab) or with "Välj på kartan" (`#home-pick`, Översikt; picking is cancelled when leaving the tab). It is stored in `localStorage` (`forskola-home-v1`). `applyHome()` refetches walking distances and cycling times for all 51 from the OSRM foot and bike routers, `routing.openstreetmap.de/routed-foot/table/v1/driving/...` and `routed-bike/...`, which allow CORS. It then updates every element that has `data-wk="<exact DATA name>"`, with `data-fmt` set to `kpi` or `min`.
 - **Do not publish anyone's real home address or exact coordinates.**
 
 ## Changing the five selected preschools (the common task)
