@@ -33,15 +33,17 @@ The tabs are hash-routed: `showTab(id)` shows the `<section class="panel" id="p-
 - survey 2026, as % agreeing (4–5):
   - `kf` (satisfied), `kf25` (satisfied 2025)
   - `helt` (% who gave a 5), `trygg` (child feels safe)
-  - `utv`, `normer`, `samverkan`, `kost` (the four indices)
+  - `trygg_helt` (% who gave a 5 on safety), `fys` (daily physical activity), `mat` (information about the food), `led` (leadership available) with `fys_ve`/`mat_ve`/`led_ve` (% "vet ej"), `matkval` (varied and nutritious food; optional question, `null` for 27 of 51)
+  - `utv`, `normer`, `samverkan`, `kost` (the four city indices; shown nowhere now, kept for reference)
   - `svar` (answers), `frek` (response rate)
 - counts: `n_nojd`, `n_neutral`, `n_missnojd`, `ejsvar`, `inv` (children invited)
 - ranking: `score`, `rank`
 - survey PDF link: `report` (PDF base name) and `district` (`EAV` / `Farsta` / `HA`)
 
 **Ranking formula** (keep the "Så har rankingen räknats" text in the Om tab in sync):
-- `base = 0.4·kf + 0.2·helt + 0.2·trygg + 0.2·mean(utv, normer, samverkan, kost)`
-- `score = (svar·base + 10·D) / (svar + 10)`, where D ≈ 83.9 is the mean `base` over all preschools in Enskede-Årsta-Vantör. This pulls preschools with few answers towards the average.
+- `base = 0.25·kf + 0.10·helt + 0.25·trygg + 0.10·trygg_helt + 0.15·fys + 0.10·mat + 0.05·led` (the owners' priorities: satisfied parents and a safe child most, then physical activity, then food, leadership least; distance is a filter, never part of the score)
+- `score = (svar·base + 10·M) / (svar + 10)`, where M ≈ 82.9 is the mean `base` over the 51. This pulls preschools with few answers towards the average. Rank on the unrounded score.
+- The weights were reviewed by the Codex and Gemini experts (2026-12-09).
 
 **Default home and per-user home:**
 - `DEFAULT_HOME` and `DEFAULT_LABEL` set the starting point. In the public file it is a deliberately approximate point labelled "Hemma".
