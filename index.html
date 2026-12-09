@@ -471,7 +471,7 @@ function openItem(i){
   el.classList.add('open','hl'); el.scrollIntoView({behavior:'smooth', block:'center'});
   map.closePopup();
 }
-['dist','org','sort'].forEach(id => document.getElementById(id).addEventListener('input', render));
+['wmin','bmin','org','sort'].forEach(id => document.getElementById(id).addEventListener('input', render));
 render();
 
 
